@@ -1,0 +1,2 @@
+Model,RMSE,MAE,MAPE
+RNN_Attention,10.6506,10.2512,98.87

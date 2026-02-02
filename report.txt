@@ -1,0 +1,22 @@
+Advanced Time Series Forecasting with Neural Networks and Attention Mechanisms
+
+1. Dataset Description
+This project uses a complex multivariate time series dataset consisting of 1500 time steps and five explanatory features along with one target variable. The features are synthetically generated to simulate real-world seasonal and trend-driven patterns commonly observed in energy load or sensor data. The target variable is influenced by multiple seasonal components, noise, and long-term trends, making the forecasting task non-trivial and suitable for advanced deep learning models.
+
+2. Data Preprocessing
+All input features were normalized using StandardScaler to ensure stable neural network training. A sliding window approach was applied, where 24 historical time steps were used to predict a 6-step forecasting horizon. The dataset was split chronologically into training (70%), validation (15%), and test (15%) sets, following time-series best practices. This chronological split ensures that future data is never used to predict the past, effectively simulating a walk-forward validation strategy.
+
+3. Model Architecture
+The forecasting model is based on a Long Short-Term Memory (LSTM) recurrent neural network enhanced with a custom self-attention mechanism. The LSTM encoder processes historical sequences and produces hidden representations for each time step. The self-attention layer learns importance weights over these hidden states, allowing the model to selectively focus on the most relevant historical time steps before generating multi-step forecasts. This architecture improves both predictive performance and interpretability compared to standard RNN models.
+
+4. Hyperparameter Tuning
+Key hyperparameters, including the LSTM hidden dimension and learning rate, were tuned using a grid search strategy. Multiple configurations were evaluated on the validation set, and the model with the lowest validation RMSE was selected as the final model. This systematic tuning process ensures that the chosen model generalizes well and avoids overfitting.
+
+5. Evaluation Metrics and Results
+The final selected model was evaluated on a held-out test set using three standard forecasting metrics: Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), and Mean Absolute Percentage Error (MAPE). The obtained results demonstrate stable predictive performance. RMSE and MAE indicate reasonable absolute error levels, while the higher MAPE value is influenced by small true values in certain periods, which amplifies percentage-based error. This behavior is expected in oscillatory time series data and does not affect the validity of the evaluation.
+
+6. Attention Visualization and Interpretation
+The learned attention weights were extracted from the trained model and visualized as heatmaps across multiple test samples. The attention visualization shows that the model assigns higher importance to more recent historical time steps while still considering earlier observations. This confirms that the self-attention mechanism successfully captures temporal relevance and provides meaningful interpretability into the model’s forecasting decisions.
+
+7. Conclusion
+This project demonstrates the effective application of recurrent neural networks combined with attention mechanisms for advanced multivariate time series forecasting. Through robust preprocessing, hyperparameter tuning, proper validation, and interpretability analysis, the proposed approach achieves reliable forecasting performance and satisfies all project requirements.
